@@ -1,6 +1,6 @@
 import tkinter as tk
 
-#버튼 클래스 만들기
+#버튼 클래스 생성
 class button:
     def __init__ (self, _main, _text, _padx, _pady, _row, _column):
         self.main = _main
@@ -13,6 +13,21 @@ class button:
     def btn_maker (self):
         btn = tk.Button(self.main, text=self.text, padx=self.padx, pady=self.pady)
         btn.grid(row=self.row, column=self.column, sticky="sw")
+
+# 라벨 클래스 생성
+class label:
+    def __init__(self, _main, _text, _width, _height , _row, _column):
+        self.main = _main
+        self.text = _text
+        self.width = _width
+        self.height = _height
+        self.row = _row
+        self.column = _column
+
+    def lab_maker(self):
+        label = tk.Button(self.main, text=self.text, width=self.width, height=self.height)
+        label.grid(row=self.row, column=self.column)
+
 
 root = tk.Tk()
 root.title("일기장")
