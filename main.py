@@ -46,6 +46,7 @@ class text_:
 root = tk.Tk()
 root.title("일기장")
 #메인으로 쓸 공간 크기 설정
+root.geometry("800x600")
 
 
 # 사이드바 - 글을 차곡차곡 쌓을 곳 만들기
@@ -108,6 +109,7 @@ def main_destory():
     
     #저장 완료 메세지 창 띄우기
     messagebox.showinfo("저장완료", "일기장이 저장되었습니다.")
+    
     # 화면 비우기
     for widget in main_frame.winfo_children():
         widget.destroy()
