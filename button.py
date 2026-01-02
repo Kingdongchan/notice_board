@@ -16,5 +16,5 @@ class button:
         btn.grid(row=self.row, column=self.column, sticky="sw")
     
     def save_maker (self):
-        btn = tk.Button(self.main, text=self.text, padx=self.padx, pady=self.pady, command=main_destory)
-        btn.grid(row=self.row, column=self.column, sticky="se")
+        btn = tk.Button(self.main, text=self.text, padx=self.padx, pady=self.pady, command=self.command)
+        btn.grid(row=self.row, column=self.column, sticky="e", pady=10)

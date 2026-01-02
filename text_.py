@@ -13,4 +13,4 @@ class text_:
 
     def txt_maker(self):
         self.blank = tk.Text(self.main, width=self.width, height=self.height)
-        self.blank.grid(row=self.row, column=self.column, sticky="ew")
+        self.blank.grid(row=self.row, column=self.column, sticky="n")
