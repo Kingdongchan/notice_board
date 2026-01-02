@@ -43,6 +43,16 @@ def click_plus():
 
     entry.bind("<FocusIn>", clear_entry)
 
+    #버튼으로 만들기
+    def ent_btn_transport(event):
+        user_title = entry.get()
+        entry.destroy()
+
+        btn_transport = tk.Button(side_title, text=user_title, relief="flat", padx=100)
+        btn_transport.pack(fill="x")
+
+    entry.bind("<Return>", ent_btn_transport)
+
 #사이드바 하단에 + 버튼 생성
 plus_btn = bt.button(side_down_frame, "+", 10, 1, 0, 0, click_plus)
 plus_btn.btn_maker()
