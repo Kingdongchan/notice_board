@@ -1,5 +1,20 @@
 import tkinter as tk
 
+#버튼 클래스 만들기
+class button:
+    def __init__ (self, _main, _text, _padx, _pady, _command, _row, _column):
+        self.main = _main
+        self.text = _text
+        self.padx = _padx
+        self.pady = _pady
+        self.command = _command
+        self.row = _row
+        self.column = _column
+
+    def btn_maker (self):
+        btn = tk.Button(self.main, text=self.text, padx=self.padx, pady=self.pady)
+        btn.grid(row=self.row, column=self.column)
+
 root = tk.Tk()
 root.title("일기장")
 #메인으로 쓸 공간 크기 설정
@@ -13,6 +28,5 @@ side_frame.pack(side="left")
 main_frame = tk.Frame(root, width=600)
 main_frame.pack(side="left")
 
-# +버튼 - 사이드바에 선택할 수 있는 버튼을 만듬
 
 root.mainloop()
