@@ -69,11 +69,31 @@ del_btn.btn_maker()
 
 
 #메인공간 - 텍스트를 쓰는 공간 만들기
-main_frame = tk.Frame(root, width=500, bg="white")
+main_frame = tk.Frame(root, bg="white", width=600, height=600)
 main_frame.pack(side="left", fill="both", expand=True)
+
 # 버튼을 아래로 내리기 위해 사이드바 0번쨰 행을 늘림
 
 # 클릭할 때 불러올 수 있도록 함수로 지정
+
+def main_destory():
+    global title_txt, main_txt
+#     #제목 입력창에 있는 거 가져오기
+    t = title_txt.blank.get("1.0", "end-1c")
+
+    #내용 입력창에 있는 거 가져오기
+    d = main_txt.blank.get("1.0", "end-1c")
+
+    save_blank = {"제목":t, "내용": d}
+#     #blank에 넣기
+    blank.append(save_blank)
+    
+#     #저장 완료 메세지 창 띄우기
+    messagebox.showinfo("저장완료", "일기장이 저장되었습니다.")
+    
+#     # 화면 비우기
+    for widget in main_frame.winfo_children():
+        widget.destroy()
 
 def diary_input():
     global title_txt, main_txt
@@ -81,7 +101,9 @@ def diary_input():
     for widget in main_frame.winfo_children():
         widget.destroy()
 
+    main_frame.grid_columnconfigure(0, weight=0)
     main_frame.grid_columnconfigure(1, weight=1)
+    
     main_frame.grid_rowconfigure(0, weight=0)
     main_frame.grid_rowconfigure(1, weight=1)
     main_frame.grid_rowconfigure(2, weight=0)
@@ -97,34 +119,18 @@ def diary_input():
     content_label = lb.label(main_frame, "내용:", 1, 0)
     content_label.lab_maker()
     #내용 입력창
-    main_txt = tx.text_(main_frame,50, 1 , 1, 1)
+    main_txt = tx.text_(main_frame,50, 10 , 1, 1)
     main_txt.txt_maker()
 
     #하단에 저장하기 만들기
-    save_btn = bt.button(main_frame, "저장", 10, 1, 2, 1, main_destory)
+    save_btn = bt.button(main_frame, "저장", 10, 1, 2, 1)
     save_btn.save_maker()
+    
 
 #내용을 저장할 공간 생성
 blank = []
 
-#저장을 내용이 저장되고 메인 페이지 비우기
-def main_destory():
-    global title_txt, main_txt
-    #제목 입력창에 있는 거 가져오기
-    t = title_txt.blank.get("1.0", "end-1c")
+# #저장을 내용이 저장되고 메인 페이지 비우기
 
-    #내용 입력창에 있는 거 가져오기
-    d = main_txt.blank.get("1.0", "end-1c")
-
-    save_blank = {"제목":t, "내용": d}
-    #blank에 넣기
-    blank.append(save_blank)
-    
-    #저장 완료 메세지 창 띄우기
-    messagebox.showinfo("저장완료", "일기장이 저장되었습니다.")
-    
-    # 화면 비우기
-    for widget in main_frame.winfo_children():
-        widget.destroy()
 
 root.mainloop()
