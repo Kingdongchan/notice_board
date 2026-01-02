@@ -69,17 +69,23 @@ del_btn.btn_maker()
 
 
 #메인공간 - 텍스트를 쓰는 공간 만들기
-main_frame = tk.Frame(root, width=600, bg="white")
+main_frame = tk.Frame(root, width=500, bg="white")
 main_frame.pack(side="left", fill="both", expand=True)
 # 버튼을 아래로 내리기 위해 사이드바 0번쨰 행을 늘림
-main_frame.grid_rowconfigure(0, weight=1)
+
 # 클릭할 때 불러올 수 있도록 함수로 지정
 
 def diary_input():
     global title_txt, main_txt
     
-    main_frame.grid_columnconfigure(1, weight=1)
+    for widget in main_frame.winfo_children():
+        widget.destroy()
 
+    main_frame.grid_columnconfigure(1, weight=1)
+    main_frame.grid_rowconfigure(0, weight=0)
+    main_frame.grid_rowconfigure(1, weight=1)
+    main_frame.grid_rowconfigure(2, weight=0)
+    
     # 메인 공간 - 제목 라벨 생성
     title_label = lb.label(main_frame, "제목:", 0, 0)
     title_label.lab_maker()
@@ -91,11 +97,11 @@ def diary_input():
     content_label = lb.label(main_frame, "내용:", 1, 0)
     content_label.lab_maker()
     #내용 입력창
-    main_txt = tx.text_(main_frame,50, 30 , 1, 1)
+    main_txt = tx.text_(main_frame,50, 1 , 1, 1)
     main_txt.txt_maker()
 
     #하단에 저장하기 만들기
-    save_btn = bt.button(main_frame, "저장", 10, 1, 2, 1)
+    save_btn = bt.button(main_frame, "저장", 10, 1, 2, 1, main_destory)
     save_btn.save_maker()
 
 #내용을 저장할 공간 생성
