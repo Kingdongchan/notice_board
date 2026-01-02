@@ -13,7 +13,10 @@ class button:
     def btn_maker (self):
         btn = tk.Button(self.main, text=self.text, padx=self.padx, pady=self.pady)
         btn.grid(row=self.row, column=self.column, sticky="sw")
-
+    
+    def save_maker (self):
+        btn = tk.Button(self.main, text=self.text, padx=self.padx, pady=self.pady)
+        btn.grid(row=self.row, column=self.column, sticky="se")
 # 라벨 클래스 생성
 class label:
     def __init__(self, _main, _text, _row, _column):
@@ -47,7 +50,6 @@ root.title("일기장")
 side_frame = tk.Frame(root, width=200, bg="lightgray")
 side_frame.pack(side="left", fill="y")
 # 버튼을 아래로 내리기 위해 사이드바 0번쨰 행을 늘림
-
 side_frame.grid_rowconfigure(0, weight=1)
 
 #사이드바 하단에 + 버튼 생성
@@ -62,19 +64,27 @@ del_btn.btn_maker()
 #메인공간 - 텍스트를 쓰는 공간 만들기
 main_frame = tk.Frame(root, width=600, bg="white")
 main_frame.pack(side="left", fill="both")
+# 버튼을 아래로 내리기 위해 사이드바 0번쨰 행을 늘림
+main_frame.grid_rowconfigure(0, weight=1)
+# 클릭할 때 불러올 수 있도록 함수로 지정
 
-# 메인 공간 - 제목 라벨 생성
-title_label = label(main_frame, "제목:", 0, 0)
-title_label.lab_maker()
+def diary_input():
+    # 메인 공간 - 제목 라벨 생성
+    title_label = label(main_frame, "제목:", 0, 0)
+    title_label.lab_maker()
+    #제목 입력창
+    title_txt = text_(50,1, 0, 1)
+    title_txt.txt_maker()
 
-title_txt = text_(50,1, 0, 1)
-title_txt.txt_maker()
+    # 메인 공간 - 내용 라벨 생성
+    content_label = label(main_frame, "내용:", 1, 0)
+    content_label.lab_maker()
+    #내용 입력창
+    main_txt = text_(50, 30 , 1, 1)
+    main_txt.txt_maker()
 
-# 메인 공간 - 내용 라벨 생성
-content_label = label(main_frame, "내용:", 1, 0)
-content_label.lab_maker()
-
-main_txt = text_(50, 30 , 1, 1)
-main_txt.txt_maker()
+    #하단에 저장하기 만들기
+    save_btn = button(main_frame, "저장", 10, 1, 2, 1)
+    save_btn.save_maker()
 
 root.mainloop()
