@@ -9,4 +9,4 @@ class label:
 
     def lab_maker(self):
         label = tk.Label(self.main, text=self.text)
-        label.grid(row=self.row, column=self.column)
+        label.grid(row=self.row, column=self.column, sticky="n")

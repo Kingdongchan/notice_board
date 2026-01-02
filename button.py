@@ -1,4 +1,5 @@
 import tkinter as tk
+global main_destory
 
 class button:
     def __init__ (self, _main, _text, _padx, _pady, _row, _column, _command=None):
