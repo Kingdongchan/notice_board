@@ -35,6 +35,14 @@ def click_plus():
     entry.insert(0, "제목 입력... ")
     entry.pack(side="left", fill="x", expand=True)
 
+    # 반응하면 제목입력... 을 없앨 수 있는 로직
+    def clear_entry(event):
+        # 그냥 entry를 쓰면 그 안에 있는 글자를 가져오는 것이 아니기 때문에 false를 냄 글씨를 가져오는 get() 명령어가 필요함
+        if entry.get() == "제목 입력... ":
+            entry.delete(0, tk.END)
+
+    entry.bind("<FocusIn>", clear_entry)
+
 #사이드바 하단에 + 버튼 생성
 plus_btn = bt.button(side_down_frame, "+", 10, 1, 0, 0, click_plus)
 plus_btn.btn_maker()
