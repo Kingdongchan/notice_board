@@ -27,21 +27,21 @@ class label:
         label.grid(row=self.row, column=self.column)
 
 #입력창 클래스 생성
-class entry:
+class text_:
     def __init__(self, _width, _height, _row, _column):
         self.width = _width
         self.height = _height
         self.row = _row
         self.column = _column
     
-    def ent_maker(self):
-        entry = tk.Entry(main_frame, width=self.width, height=self.height)
-        entry.grid(row=self.row, column=self.column)
+    def txt_maker(self):
+        ent = tk.Text(main_frame, width=self.width, height=self.height)
+        ent.grid(row=self.row, column=self.column)
 
 root = tk.Tk()
 root.title("일기장")
 #메인으로 쓸 공간 크기 설정
-root.geometry("1200x800")
+
 
 # 사이드바 - 글을 차곡차곡 쌓을 곳 만들기
 side_frame = tk.Frame(root, width=200, bg="lightgray")
@@ -67,8 +67,14 @@ main_frame.pack(side="left", fill="both")
 title_label = label(main_frame, "제목:", 0, 0)
 title_label.lab_maker()
 
+title_txt = text_(50,1, 0, 1)
+title_txt.txt_maker()
+
 # 메인 공간 - 내용 라벨 생성
 content_label = label(main_frame, "내용:", 1, 0)
 content_label.lab_maker()
+
+main_txt = text_(50, 30 , 1, 1)
+main_txt.txt_maker()
 
 root.mainloop()
