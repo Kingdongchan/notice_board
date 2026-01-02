@@ -1,9 +1,9 @@
 import tkinter as tk
 from tkinter import messagebox 
 
-import button 
-import label
-import text_
+import button as bt
+import label as lb
+import text_ as tx
 
 root = tk.Tk()
 root.title("일기장")
@@ -36,13 +36,13 @@ def click_plus():
     entry.pack(side="left", fill="x", expand=True)
 
 #사이드바 하단에 + 버튼 생성
-plus_btn = button(side_down_frame, "+", 10, 1, 0, 0, click_plus)
+plus_btn = bt.button(side_down_frame, "+", 10, 1, 0, 0, click_plus)
 plus_btn.btn_maker()
 
 
 
 #사이드바 하단에 삭제 버튼 생성
-del_btn = button(side_down_frame, "삭제", 10, 1, 0, 1)
+del_btn = bt.button(side_down_frame, "삭제", 10, 1, 0, 1)
 del_btn.btn_maker()
 
 
@@ -56,21 +56,21 @@ main_frame.grid_rowconfigure(0, weight=1)
 def diary_input():
     global title_txt, main_txt
     # 메인 공간 - 제목 라벨 생성
-    title_label = label(main_frame, "제목:", 0, 0)
+    title_label = lb.label(main_frame, "제목:", 0, 0)
     title_label.lab_maker()
     #제목 입력창
-    title_txt = text_(50,1, 0, 1)
+    title_txt = tx.text_(50,1, 0, 1)
     title_txt.txt_maker()
 
     # 메인 공간 - 내용 라벨 생성
-    content_label = label(main_frame, "내용:", 1, 0)
+    content_label = lb.label(main_frame, "내용:", 1, 0)
     content_label.lab_maker()
     #내용 입력창
-    main_txt = text_(50, 30 , 1, 1)
+    main_txt = tx.text_(50, 30 , 1, 1)
     main_txt.txt_maker()
 
     #하단에 저장하기 만들기
-    save_btn = button(main_frame, "저장", 10, 1, 2, 1)
+    save_btn = bt.button(main_frame, "저장", 10, 1, 2, 1)
     save_btn.save_maker()
 
 #내용을 저장할 공간 생성
