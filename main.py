@@ -58,27 +58,30 @@ side_frame.pack(side="left", fill="y", expand=False)
 # 버튼을 아래로 내리기 위해 사이드바 0번째 행을 늘림
 side_frame.grid_rowconfigure(0, weight=1)
 
-
+#상단에는 +를 누르면 생길 타이틀 공간
+side_up_frame = tk.Frame(side_frame, bg="lightgray")
+side_up_frame.pack(side="top")
+#하단에는 버튼을 위한 공간 분리
+side_down_frame = tk.Frame(side_frame, bg="lightgray")
+side_down_frame.pack(side="bottom")
 #+를 누르면 버튼이 생성되고 버튼에서 글씨 생성 가능 함
 def click_plus():
-    global list_
 
-    side_title = tk.Frame(side_frame, bg="white", bd=1, relief="groove")
-    side_title.grid(side="Top", fill= "x", padx=5, pady=5)
+    side_title = tk.Frame(side_up_frame, bg="white", bd=1, relief="groove")
+    side_title.pack(side="top", fill= "x", padx=5, pady=5)
 
     entry = tk.Entry(side_title)
     entry.insert(0, "제목 입력... ")
-    entry.pack(side="left", fill="x")
-    if entry:
-        entry.config(state="readonly") 
+    entry.pack(side="left", fill="x", expand=True)
 
 #사이드바 하단에 + 버튼 생성
-plus_btn = button(side_frame, "+", 10, 1, 0, 0, click_plus)
+plus_btn = button(side_down_frame, "+", 10, 1, 0, 0, click_plus)
 plus_btn.btn_maker()
 
 
+
 #사이드바 하단에 삭제 버튼 생성
-del_btn = button(side_frame, "삭제", 10, 1, 0, 1)
+del_btn = button(side_down_frame, "삭제", 10, 1, 0, 1)
 del_btn.btn_maker()
 
 
