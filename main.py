@@ -1,48 +1,9 @@
 import tkinter as tk
 from tkinter import messagebox 
 
-#버튼 클래스 생성
-class button:
-    def __init__ (self, _main, _text, _padx, _pady, _row, _column, _command=None):
-        self.main = _main
-        self.text = _text
-        self.padx = _padx
-        self.command = _command
-        self.pady = _pady
-        self.row = _row
-        self.column = _column
-
-    def btn_maker (self):
-        btn = tk.Button(self.main, text=self.text, padx=self.padx, pady=self.pady, command=self.command)
-        btn.grid(row=self.row, column=self.column, sticky="sw")
-    
-    def save_maker (self):
-        btn = tk.Button(self.main, text=self.text, padx=self.padx, pady=self.pady, command=main_destory)
-        btn.grid(row=self.row, column=self.column, sticky="se")
-# 라벨 클래스 생성
-class label:
-    def __init__(self, _main, _text, _row, _column):
-        self.main = _main
-        self.text = _text
-        self.row = _row
-        self.column = _column
-
-    def lab_maker(self):
-        label = tk.Label(self.main, text=self.text)
-        label.grid(row=self.row, column=self.column)
-
-#입력창 클래스 생성
-class text_:
-    def __init__(self, _width, _height, _row, _column):
-        self.width = _width
-        self.height = _height
-        self.row = _row
-        self.column = _column
-        self.blank = None
-
-    def txt_maker(self):
-        self.blank = tk.Text(main_frame, width=self.width, height=self.height)
-        self.blank.grid(row=self.row, column=self.column)
+import button 
+import label
+import text_
 
 root = tk.Tk()
 root.title("일기장")
