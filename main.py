@@ -16,18 +16,27 @@ class button:
 
 # 라벨 클래스 생성
 class label:
-    def __init__(self, _main, _text, _width, _height , _row, _column):
+    def __init__(self, _main, _text, _row, _column):
         self.main = _main
         self.text = _text
-        self.width = _width
-        self.height = _height
         self.row = _row
         self.column = _column
 
     def lab_maker(self):
-        label = tk.Button(self.main, text=self.text, width=self.width, height=self.height)
+        label = tk.Label(self.main, text=self.text)
         label.grid(row=self.row, column=self.column)
 
+#입력창 클래스 생성
+class entry:
+    def __init__(self, _width, _height, _row, _column):
+        self.width = _width
+        self.height = _height
+        self.row = _row
+        self.column = _column
+    
+    def ent_maker(self):
+        entry = tk.Entry(main_frame, width=self.width, height=self.height)
+        entry.grid(row=self.row, column=self.column)
 
 root = tk.Tk()
 root.title("일기장")
@@ -41,10 +50,6 @@ side_frame.pack(side="left", fill="y")
 
 side_frame.grid_rowconfigure(0, weight=1)
 
-#메인공간 - 텍스트를 쓰는 공간 만들기
-main_frame = tk.Frame(root, width=600, bg="white")
-main_frame.pack(side="left", fill="both")
-
 #사이드바 하단에 + 버튼 생성
 plus_btn = button(side_frame, "+", 10, 1, 0, 0)
 plus_btn.btn_maker()
@@ -52,5 +57,18 @@ plus_btn.btn_maker()
 #사이드바 하단에 삭제 버튼 생성
 del_btn = button(side_frame, "삭제", 10, 1, 0, 1)
 del_btn.btn_maker()
+
+
+#메인공간 - 텍스트를 쓰는 공간 만들기
+main_frame = tk.Frame(root, width=600, bg="white")
+main_frame.pack(side="left", fill="both")
+
+# 메인 공간 - 제목 라벨 생성
+title_label = label(main_frame, "제목:", 0, 0)
+title_label.lab_maker()
+
+# 메인 공간 - 내용 라벨 생성
+content_label = label(main_frame, "내용:", 1, 0)
+content_label.lab_maker()
 
 root.mainloop()
