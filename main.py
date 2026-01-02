@@ -45,13 +45,17 @@ def click_plus():
 
     #버튼으로 만들기
     def ent_btn_transport(event):
+        global btn_transport
+
         user_title = entry.get()
         entry.destroy()
 
-        btn_transport = tk.Button(side_title, text=user_title, relief="flat", padx=100)
+        btn_transport = tk.Button(side_title, text=user_title, relief="flat", command=diary_input)
+
         btn_transport.pack(fill="x")
 
     entry.bind("<Return>", ent_btn_transport)
+
 
 #사이드바 하단에 + 버튼 생성
 plus_btn = bt.button(side_down_frame, "+", 10, 1, 0, 0, click_plus)
@@ -73,18 +77,21 @@ main_frame.grid_rowconfigure(0, weight=1)
 
 def diary_input():
     global title_txt, main_txt
+    
+    main_frame.grid_columnconfigure(1, weight=1)
+
     # 메인 공간 - 제목 라벨 생성
     title_label = lb.label(main_frame, "제목:", 0, 0)
     title_label.lab_maker()
     #제목 입력창
-    title_txt = tx.text_(50,1, 0, 1)
+    title_txt = tx.text_(main_frame, 50,1, 0, 1)
     title_txt.txt_maker()
 
     # 메인 공간 - 내용 라벨 생성
     content_label = lb.label(main_frame, "내용:", 1, 0)
     content_label.lab_maker()
     #내용 입력창
-    main_txt = tx.text_(50, 30 , 1, 1)
+    main_txt = tx.text_(main_frame,50, 30 , 1, 1)
     main_txt.txt_maker()
 
     #하단에 저장하기 만들기
