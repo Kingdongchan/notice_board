@@ -36,10 +36,11 @@ class text_:
         self.height = _height
         self.row = _row
         self.column = _column
-    
+        self.blank = None
+
     def txt_maker(self):
-        ent = tk.Text(main_frame, width=self.width, height=self.height)
-        ent.grid(row=self.row, column=self.column)
+        self.blank = tk.Text(main_frame, width=self.width, height=self.height)
+        self.blank.grid(row=self.row, column=self.column)
 
 root = tk.Tk()
 root.title("일기장")
@@ -69,6 +70,7 @@ main_frame.grid_rowconfigure(0, weight=1)
 # 클릭할 때 불러올 수 있도록 함수로 지정
 
 def diary_input():
+    global title_txt, main_txt
     # 메인 공간 - 제목 라벨 생성
     title_label = label(main_frame, "제목:", 0, 0)
     title_label.lab_maker()
@@ -86,5 +88,17 @@ def diary_input():
     #하단에 저장하기 만들기
     save_btn = button(main_frame, "저장", 10, 1, 2, 1)
     save_btn.save_maker()
+
+#내용을 저장할 공간 생성
+blank = []
+
+#저장을 내용이 저장되고 메인 페이지 비우기
+def main_destory():
+    global title_txt, main_txt
+    #제목 입력창에 있는 거 가져오기
+    t = title_txt.blank.get("1.0", "end-1c")
+
+    #내용 입력창에 있는 거 가져오기
+    d = main_txt.blank.get("1.0,", "end-1c")
 
 root.mainloop()
