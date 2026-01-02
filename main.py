@@ -16,7 +16,7 @@ class button:
         btn.grid(row=self.row, column=self.column, sticky="sw")
     
     def save_maker (self):
-        btn = tk.Button(self.main, text=self.text, padx=self.padx, pady=self.pady)
+        btn = tk.Button(self.main, text=self.text, padx=self.padx, pady=self.pady, command=main_destory)
         btn.grid(row=self.row, column=self.column, sticky="se")
 # 라벨 클래스 생성
 class label:
@@ -100,13 +100,16 @@ def main_destory():
     t = title_txt.blank.get("1.0", "end-1c")
 
     #내용 입력창에 있는 거 가져오기
-    d = main_txt.blank.get("1.0,", "end-1c")
+    d = main_txt.blank.get("1.0", "end-1c")
 
-    save_blank = {"내용":t, "내용": d}
+    save_blank = {"제목":t, "내용": d}
     #blank에 넣기
     blank.append(save_blank)
     
     #저장 완료 메세지 창 띄우기
     messagebox.showinfo("저장완료", "일기장이 저장되었습니다.")
-    
+    # 화면 비우기
+    for widget in main_frame.winfo_children():
+        widget.destroy()
+
 root.mainloop()
