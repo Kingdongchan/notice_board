@@ -1,4 +1,5 @@
 import tkinter as tk
+from tkinter import messagebox 
 
 #버튼 클래스 생성
 class button:
@@ -101,4 +102,11 @@ def main_destory():
     #내용 입력창에 있는 거 가져오기
     d = main_txt.blank.get("1.0,", "end-1c")
 
+    save_blank = {"내용":t, "내용": d}
+    #blank에 넣기
+    blank.append(save_blank)
+    
+    #저장 완료 메세지 창 띄우기
+    messagebox.showinfo("저장완료", "일기장이 저장되었습니다.")
+    
 root.mainloop()
